@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>aksara amodi ziba Translator</title>
+
+<style>
+body {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+#output {
+  margin-top: 20px;
+  font-size: 22px;
+
+  /* 🔥 ARAB STYLE */
+  direction: rtl;
+  text-align: right;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>aksara amodi ziba Translator</h2>
+
+<textarea id="input" rows="6" cols="50"></textarea>
+<br><br>
+
+<button onclick="latinToGusti()">Latin → amodi ziba</button>
+<button onclick="gustiToLatin()">amodi ziba → Latin</button>
+
+<p id="output"></p>
+
+<script>
+
+// HURUF
+const latinToGustiMap = {
+  a:"لب", b:"لبي", c:"يق", d:"لن", e:"طد", f:"فغع", g:"اسل",
+  h:"حض", i:"قت", j:"ثقب", k:"شنع", l:"نشمه", m:"محضخ", n:"نسنس",
+  o:"اصتس", p:"سن",
+  q:"هضخظ", r:"ااشمخ", s:"سخ", t:"شحش", u:"زشحش",
+  v:"زسعٌ", w:"سشغشو", x:"لشتاْ", y:"لشحا", z:"لشنزِ",
+};
+
+// ANGKA
+const numberMap = {
+  "0":"٠","1":"١","2":"٢","3":"٣","4":"٤",
+  "5":"٥","6":"٦","7":"٧","8":"٨","9":"٩"
+};
+
+// REVERSE
+function reverseMap(obj){
+  let res = {};
+  for(let k in obj){
+    res[obj[k]] = k;
+  }
+  return res;
+}
+
+// LATIN → AMODI ZIBA (NORMAL)
+function latinToGusti(){
+  let text = document.getElementById("input").value.toLowerCase();
+  let result = "";
+
+  for(let char of text){
+    if(!isNaN(char) && char !== " "){
+      result += numberMap[char] || char;
+    } else {
+      result += latinToGustiMap[char] || char;
+    }
+  }
+
+  document.getElementById("output").innerText = result;
+}
+
+// AMODI ZIBA → LATIN
+function gustiToLatin(){
+  let reverseLetters = reverseMap(latinToGustiMap);
+  let reverseNumbers = reverseMap(numberMap);
+
+  let text = document.getElementById("input").value;
+  let result = "";
+
+  let i = 0;
+  while(i < text.length){
+
+    let found = false;
+
+    for(let len = 5; len > 0; len--){
+      let part = text.substring(i, i + len);
+
+      if(reverseLetters[part]){
+        result += reverseLetters[part];
+        i += len;
+        found = true;
+        break;
+      }
+    }
+
+    if(found) continue;
+
+    let char = text[i];
+
+    if(reverseNumbers[char]){
+      result += reverseNumbers[char];
+    }
+    else{
+      result += char;
+    }
+
+    i++;
+  }
+
+  document.getElementById("output").innerText = result;
+}
+
+</script>
+
+</body>
+</html>
